@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Sicherheit: nur eigene Dateien laden, kein fremder Code, keine Formulare, keine Einbettung von Plugins -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <title>Holzkarten</title>
+  <meta name="description" content="Lernkarten zur makroskopischen Holzbestimmung: 10 Laubhölzer und 5 Nadelhölzer mit Querschnitt, Rinde, Blatt und Nadeln.">
+  <meta name="theme-color" content="#F2F2EE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E100F" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Holzkarten">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- Übersicht -->
+    <section class="screen" id="home" aria-label="Übersicht">
+      <header class="home-head" data-enter>
+        <p class="eyebrow">Praktikum Biologie · Holzbestimmung</p>
+        <h1>Holzkarten</h1>
+        <p class="lead">15 Baumarten an Holz, Rinde, Blatt und Nadeln erkennen.</p>
+      </header>
+
+      <section class="garden" data-enter aria-label="Dein Baum">
+        <div class="garden-scene" id="garden-scene"></div>
+        <div class="garden-info">
+          <div class="garden-top">
+            <div class="garden-title">
+              <p class="garden-name" id="garden-name">Dein Baum</p>
+              <p class="garden-stage" id="garden-stage"></p>
+            </div>
+            <p class="garden-credits"><span id="garden-credits">0</span><small>Credits</small></p>
+          </div>
+          <span class="bar garden-bar"><span class="bar-fill" id="garden-bar"></span></span>
+          <p class="garden-next" id="garden-next"></p>
+          <div class="garden-meta" id="garden-meta"></div>
+          <button class="btn btn-primary btn-wide garden-action" id="garden-action" hidden></button>
+          <button class="btn btn-wind btn-wide" id="garden-wind" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.5L12 22M10.5 22h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 11.5C13 7 13 4 12 2c-1 2-1 5 0 9.5zM12 11.5c-4.4 1.4-7.3 2.4-8.6 4 2.2.3 5-.8 8.6-4zM12 11.5c3.4 3.1 5.8 5 7.8 5.4-.8-2.1-3.4-3.9-7.8-5.4z" fill="currentColor"/></svg>
+            <span id="garden-wind-label">Windrad bauen</span>
+          </button>
+          <button class="co2" id="garden-co2" aria-label="CO₂-Bilanz deines Waldes, Details öffnen">
+            <span class="co2-head"><span class="co2-title">Deine CO₂-Bilanz</span><span class="co2-more">So gerechnet</span></span>
+            <span class="co2-grid">
+              <span class="co2-cell"><b id="co2-forest">0 kg</b><small>bindet dein Wald pro Jahr</small></span>
+              <span class="co2-cell"><b id="co2-wind">0 t</b><small>vermeiden deine Windräder pro Jahr</small></span>
+            </span>
+            <span class="co2-note" id="co2-note"></span>
+          </button>
+        </div>
+      </section>
+
+      <div class="modes" data-enter>
+        <button class="mode" data-mode="learn">
+          <span class="mode-top">
+            <span class="mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="13" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 9h5M8 12.5h5M8 16h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M19.5 7v11a3 3 0 0 1-3 3H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".45"/></svg>
+            </span>
+            <span class="mode-txt">
+              <span class="mode-title">Lernen</span>
+              <span class="mode-sub">Name sehen, Merkmale abrufen</span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="meter" data-meter="learn" aria-hidden="true"></span>
+          <span class="mode-stat" data-stat="learn"></span>
+        </button>
+
+        <button class="mode" data-mode="reverse">
+          <span class="mode-top">
+            <span class="mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="11" cy="11" r="3.2" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <span class="mode-txt">
+              <span class="mode-title">Umgekehrt</span>
+              <span class="mode-sub">Merkmale sehen, Baumart erkennen</span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="meter" data-meter="reverse" aria-hidden="true"></span>
+          <span class="mode-stat" data-stat="reverse"></span>
+        </button>
+      </div>
+
+      <div class="list-block" data-enter>
+        <h2 class="list-h">Alle Arten nachschlagen</h2>
+        <div id="species-list"></div>
+      </div>
+
+      <button class="info-row" id="open-info">
+        <span>Quellen &amp; Hinweise</span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </section>
+
+    <!-- Lernrunde -->
+    <section class="screen" id="study" aria-label="Lernrunde" hidden>
+      <header class="study-bar">
+        <button class="icon-btn" id="study-close" aria-label="Runde beenden">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="study-progress">
+          <span class="study-count" id="study-count">1 / 15</span>
+          <span class="bar"><span class="bar-fill" id="study-bar"></span></span>
+        </div>
+        <span class="mode-tag" id="study-mode">Lernen</span>
+      </header>
+
+      <div class="deck" id="deck"></div>
+
+      <footer class="study-actions">
+        <button class="btn btn-primary btn-wide" id="btn-flip">Umdrehen</button>
+        <div class="rate" id="rate" hidden>
+          <button class="btn btn-miss" id="btn-miss">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            Nicht gewusst
+          </button>
+          <button class="btn btn-hit" id="btn-hit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Gewusst
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Rundenende -->
+    <section class="screen" id="done" aria-label="Runde abgeschlossen" hidden>
+      <div class="done-inner">
+        <div class="done-scene">
+          <div id="done-scene"></div>
+          <span class="delta" id="done-delta" aria-live="polite"></span>
+          <span class="stage-chip" id="done-stage" hidden></span>
+        </div>
+        <h2 class="done-h" id="done-h">Runde geschafft</h2>
+        <p class="done-quip" id="done-quip" aria-live="polite"></p>
+        <ul class="ledger" id="done-ledger" aria-label="Credits dieser Runde"></ul>
+        <p class="done-p" id="done-p"></p>
+        <div class="done-actions">
+          <button class="btn btn-primary btn-wide" id="done-again">Neue Runde starten</button>
+          <button class="btn btn-quiet btn-wide" id="done-home">Zur Übersicht</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detailansicht / Info als Sheet -->
+  <div class="sheet-wrap" id="sheet" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Details">
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <button class="icon-btn sheet-close" data-close aria-label="Schließen">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="sheet-body" id="sheet-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="graphics.js"></script>
+  <script src="tree.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
